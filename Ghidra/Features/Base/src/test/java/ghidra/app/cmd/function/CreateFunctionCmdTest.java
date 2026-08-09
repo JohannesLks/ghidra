@@ -185,6 +185,21 @@ public class CreateFunctionCmdTest extends AbstractGenericTest {
 	}
 
 	@Test
+	public void testFunctionFindEntryWithoutInstruction() {
+		int transactionID = program.startTransaction("Perform the TEST");
+		Address entry = addr(0x1100);
+		assertNull(program.getListing().getInstructionAt(entry));
+
+		CreateFunctionCmd createCmd = new CreateFunctionCmd(entry, true);
+		boolean result = createCmd.applyTo(program);
+
+		program.endTransaction(transactionID, true);
+
+		assertFalse("Create Function", result);
+		assertNull("No function should be created", func(entry));
+	}
+
+	@Test
 	public void testCreateOverlappingTruncated() {
 		int transactionID = program.startTransaction("Perform the TEST");
 
